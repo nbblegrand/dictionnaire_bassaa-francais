@@ -1,0 +1,29 @@
+{
+  "traducteurs": {
+    "baudouin2.0": {
+      "livre": 1,
+      "chapitre": 1,
+      "verset_actuel": 1,
+      "nb_traduits": 0,
+      "date_debut": "2026-03-09T07:27:19.482328"
+    },
+    "testuser": {
+      "livre": 1,
+      "chapitre": 1,
+      "verset_actuel": 1,
+      "nb_traduits": 0,
+      "date_debut": "2026-03-09T00:00:00"
+    }
+  },
+  "chapitres_assignes": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "traduits": {}
+}
