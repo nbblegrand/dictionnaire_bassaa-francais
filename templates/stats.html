@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progrès – Traducteur Bassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --vert: #1B4332; --vert2: #2D6A4F; --vert3: #40916C; --vert4: #74C69D;
+    --creme: #F8F4EE; --texte: #1A1A1A; --gris: #6B7280; --gris2: #E5E7EB;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--creme); min-height: 100vh; color: var(--texte); }
+
+  header {
+    background: var(--vert); color: white;
+    padding: 0 2rem; height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; }
+  header a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; }
+  header a:hover { color: white; }
+
+  main { max-width: 800px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+  h1 { font-family: 'Fraunces', serif; font-size: 2rem; color: var(--vert); margin-bottom: 0.4rem; }
+  .sous { color: var(--gris); font-size: 0.95rem; margin-bottom: 2rem; }
+
+  .grand-chiffre {
+    background: var(--vert);
+    color: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(27,67,50,0.25);
+  }
+  .grand-chiffre .num {
+    font-family: 'Fraunces', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .grand-chiffre .lib { font-size: 1rem; opacity: 0.8; margin-top: 0.5rem; }
+
+  h2 { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--vert); margin-bottom: 1rem; }
+
+  .table-traducteurs {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(27,67,50,0.08);
+    overflow: hidden;
+    border: 1px solid var(--gris2);
+    margin-bottom: 2rem;
+  }
+  .table-header {
+    background: #F0FAF4;
+    border-bottom: 2px solid var(--gris2);
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    padding: 0.8rem 1.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--vert2);
+  }
+  .table-ligne {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    padding: 0.9rem 1.4rem;
+    border-bottom: 1px solid #F3F4F6;
+    align-items: center;
+    transition: background 0.15s;
+    font-size: 0.95rem;
+  }
+  .table-ligne:last-child { border-bottom: none; }
+  .table-ligne:hover { background: #F9FAFB; }
+  .nom-trad { font-weight: 500; }
+  .medal { margin-right: 0.4rem; }
+  .nb-badge {
+    background: #D8F3DC;
+    color: var(--vert2);
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+  }
+  .vide { color: var(--gris); font-style: italic; padding: 2rem; text-align: center; }
+
+  .btn-retour {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    background: var(--vert);
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    box-shadow: 0 4px 12px rgba(27,67,50,0.2);
+  }
+  .btn-retour:hover { background: var(--vert2); }
+
+  .btn-dl {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    background: white;
+    color: var(--vert);
+    border: 2px solid var(--vert3);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    margin-left: 0.75rem;
+  }
+  .btn-dl:hover { background: #EDF7F0; }
+
+  .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌿 Traducteur Bassa</div>
+  <a href="/traduire">← Retour à la traduction</a>
+</header>
+
+<main>
+  <h1>📊 Tableau de bord</h1>
+  <p class="sous">Progrès collectif de l'équipe de traduction</p>
+
+  <div class="grand-chiffre">
+    <div class="num">{{ total }}</div>
+    <div class="lib">verset{{ 's' if total != 1 }} traduit{{ 's' if total != 1 }} au total</div>
+  </div>
+
+  <h2>Classement des traducteurs</h2>
+  <div class="table-traducteurs">
+    <div class="table-header">
+      <span>Traducteur</span>
+      <span>Chapitre en cours</span>
+      <span>Versets</span>
+    </div>
+    {% if traducteurs %}
+    {% for t in traducteurs %}
+    <div class="table-ligne">
+      <span class="nom-trad">
+        {% if loop.index == 1 %}<span class="medal">🥇</span>
+        {% elif loop.index == 2 %}<span class="medal">🥈</span>
+        {% elif loop.index == 3 %}<span class="medal">🥉</span>
+        {% else %}<span class="medal" style="opacity:0.3">{{ loop.index }}.</span>
+        {% endif %}
+        {{ t.nom }}
+      </span>
+      <span style="color: var(--gris); font-size:0.9rem;">{{ t.ref }}</span>
+      <span><span class="nb-badge">{{ t.nb }}</span></span>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="vide">Aucune traduction encore enregistrée.</div>
+    {% endif %}
+  </div>
+
+  <div class="actions">
+    <a href="/traduire" class="btn-retour">← Continuer à traduire</a>
+    {% if nom == admin_name %}
+    <a href="/telecharger" class="btn-dl">⬇ Télécharger le corpus Excel</a>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>

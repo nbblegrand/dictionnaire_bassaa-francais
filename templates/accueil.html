@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traducteur Bassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --vert:    #1B4332;
+    --vert2:   #2D6A4F;
+    --vert3:   #40916C;
+    --vert4:   #74C69D;
+    --creme:   #F8F4EE;
+    --brun:    #6B4226;
+    --texte:   #1A1A1A;
+    --gris:    #6B7280;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Déco fond */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(27,67,50,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 80%, rgba(116,198,157,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .carte {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 48px rgba(27,67,50,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    padding: 3rem 3.5rem;
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    animation: monter 0.6s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes monter {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .logo-icone {
+    width: 48px; height: 48px;
+    background: var(--vert);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .logo-texte {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    color: var(--vert);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .logo-sous {
+    font-size: 0.75rem;
+    color: var(--gris);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    color: var(--texte);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .sous-titre {
+    color: var(--gris);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* Encadré d'explication */
+  .explique {
+    background: linear-gradient(135deg, #EDF7F0, #D8F3DC);
+    border: 1px solid rgba(64,145,108,0.3);
+    border-left: 4px solid var(--vert3);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--vert);
+  }
+  .explique strong { font-weight: 600; }
+  .explique .emoji { font-size: 1.1rem; margin-right: 0.3rem; }
+
+  label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--texte);
+    margin-bottom: 0.5rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem;
+    color: var(--texte);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: white;
+  }
+  input[type="text"]:focus {
+    border-color: var(--vert3);
+    box-shadow: 0 0 0 4px rgba(64,145,108,0.12);
+  }
+
+  .erreur {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    background: var(--vert);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(27,67,50,0.25);
+    letter-spacing: 0.01em;
+  }
+  .btn:hover { background: var(--vert2); box-shadow: 0 6px 20px rgba(27,67,50,0.35); }
+  .btn:active { transform: scale(0.98); }
+
+  .lien-stats {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+  .lien-stats a { color: var(--vert3); text-decoration: none; font-weight: 500; }
+  .lien-stats a:hover { text-decoration: underline; }
+
+  @media (max-width: 540px) {
+    .carte { padding: 2rem 1.5rem; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="carte">
+  <div class="logo">
+    <div class="logo-icone">🌿</div>
+    <div>
+      <div class="logo-texte">Traducteur Bassa</div>
+      <div class="logo-sous">Projet NLP · Université de Yaoundé I</div>
+    </div>
+  </div>
+
+  <h1>Bienvenue !</h1>
+  <p class="sous-titre">Aidez-nous à construire un dictionnaire numérique de la langue Bassa.</p>
+
+  <div class="explique">
+    <p>
+      <span class="emoji">📖</span>
+      <strong>Ce que vous allez faire :</strong><br>
+      Vous allez voir des phrases en langue <strong>Bassa'a</strong> (tirées de la Bible).
+      Votre rôle est d'écrire ces phrases <strong>en français</strong>, avec vos propres mots,
+      comme vous les comprenez.
+    </p>
+    <br>
+    <p>
+      <span class="emoji">✋</span>
+      <strong>Pas besoin d'être savant !</strong><br>
+      Traduisez naturellement, comme vous parleriez à un ami.
+      Vous pouvez vous arrêter et revenir quand vous voulez.
+    </p>
+  </div>
+
+  <form method="POST">
+    <label for="nom">Votre prénom :</label>
+    <input type="text" id="nom" name="nom" placeholder="Ex : Marie, Joseph, Paul…"
+           autocomplete="given-name" autofocus>
+    {% if erreur %}
+    <div class="erreur">⚠ {{ erreur }}</div>
+    {% endif %}
+    <button type="submit" class="btn">Commencer à traduire →</button>
+  </form>
+
+  <div class="lien-stats">
+    <a href="/stats">Voir les progrès de l'équipe</a>
+  </div>
+</div>
+</body>
+</html>
